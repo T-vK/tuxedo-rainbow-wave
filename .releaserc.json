@@ -1,0 +1,26 @@
+{
+  "branches": ["main"],
+  "tagFormat": "v${version}",
+  "plugins": [
+    "@semantic-release/commit-analyzer",
+    "@semantic-release/release-notes-generator",
+    [
+      "@semantic-release/exec",
+      {
+        "prepareCmd": "mkdir -p packages && VERSION=${nextRelease.version} nfpm package --packager deb --target packages/ && VERSION=${nextRelease.version} nfpm package --packager rpm --target packages/ && VERSION=${nextRelease.version} nfpm package --packager apk --target packages/ && VERSION=${nextRelease.version} nfpm package --packager archlinux --target packages/"
+      }
+    ],
+    [
+      "@semantic-release/github",
+      {
+        "assets": [
+          { "path": "packages/*.deb",      "label": "tuxedo-rainbow-wave_${nextRelease.version}_amd64.deb (Debian / Ubuntu)" },
+          { "path": "packages/*.rpm",      "label": "tuxedo-rainbow-wave_${nextRelease.version}_amd64.rpm (Fedora / RHEL / openSUSE)" },
+          { "path": "packages/*.apk",      "label": "tuxedo-rainbow-wave_${nextRelease.version}_amd64.apk (Alpine Linux)" },
+          { "path": "packages/*.tar.zst",  "label": "tuxedo-rainbow-wave_${nextRelease.version}_amd64.pkg.tar.zst (Arch Linux)" }
+        ]
+      }
+    ]
+  ]
+}
+

@@ -1,0 +1,38 @@
+name: tuxedo-rainbow-wave
+arch: amd64
+platform: linux
+# Injected by the build pipeline: VERSION=x.y.z nfpm package ...
+version: ${VERSION}
+section: misc
+priority: optional
+maintainer: Your Name <you@example.com>
+description: |
+  Left-to-right RGB rainbow wave animation for TUXEDO per-key keyboard
+  backlights driven by the ite_8291 kernel driver via the Linux LED
+  multicolor sysfs interface.
+homepage: https://github.com/T-vK/tuxedo-rainbow-wave
+license: MIT
+
+contents:
+  - src: dist/tuxedo-rainbow-wave
+    dst: /usr/bin/tuxedo-rainbow-wave
+    file_info:
+      mode: 0755
+
+  - src: tuxedo-rainbow-wave.service
+    dst: /usr/lib/systemd/system/tuxedo-rainbow-wave.service
+    file_info:
+      mode: 0644
+
+  # config|noreplace ensures the file is installed on first install but
+  # never overwritten on upgrade if the user has modified it.
+  - src: packaging/config/rainbow-wave.conf
+    dst: /etc/tuxedo-rainbow-wave.conf
+    type: config|noreplace
+    file_info:
+      mode: 0644
+
+scripts:
+  postinstall: packaging/scripts/postinstall.sh
+  preremove:   packaging/scripts/preremove.sh
+

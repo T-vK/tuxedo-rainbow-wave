@@ -1,0 +1,16 @@
+[Unit]
+Description=TUXEDO Per-Key RGB Rainbow Wave
+# Wait until the HID subsystem and udev have settled so the ite_8291
+# driver has had a chance to bind before the binary probes sysfs.
+After=systemd-udev-settle.service
+ConditionPathExists=/sys/bus/hid/drivers/ite_8291
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/tuxedo-rainbow-wave
+Restart=on-failure
+RestartSec=5s
+
+[Install]
+WantedBy=multi-user.target
+

@@ -1,0 +1,22 @@
+# Extracted .deb contents
+data/
+control.tar.gz
+data.tar.gz
+data.tar.xz
+debian-binary
+
+# Build artifacts
+dist/
+build/
+packages/
+*.spec
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Node (semantic-release)
+node_modules/
+
+openrgb*
+OpenRGB
